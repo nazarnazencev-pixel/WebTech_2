@@ -1,0 +1,69 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BlueVault Pro — Safe & Soft</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="authOverlay" class="overlay">
+    <div class="auth-card">
+        <h2>BlueBoob - Password Manager</h2>
+        <p id="authStatus">Войдите или создайте аккаунт</p>
+        <input type="text" id="username" placeholder="Ваш логин">
+        <input type="password" id="loginPassword" placeholder="Ваш пароль">
+        <button id="authBtn" class="btn-primary">Войти / Зарегистрироваться</button>
+        <p class="hint">Если логин новый — аккаунт создастся автоматически</p>
+    </div>
+</div>
+
+<div class="container hidden" id="mainApp">
+    <header>
+        <div class="user-info">
+            <span>Пользователь: <strong id="userDisplay">...</strong></span>
+            <button id="logoutBtn" class="btn-link"> Выйти </button>
+        </div>
+        <h1>Менеджер паролей</h1>
+    </header>
+
+    <div class="grid">
+        <section class="card">
+            <h3>Генератор и проверка</h3>
+            <div class="input-group">
+                <label>Длина: <span id="lengthVal">12</span></label>
+                <input type="range" id="passLength" min="6" max="32" value="12">
+            </div>
+
+            <div class="pass-input-container">
+                <input type="text" id="resultPass" placeholder="Сгенерируйте или введите...">
+                <button id="genBtn" class="btn-secondary">🔄 Сгенерировать</button>
+            </div>
+
+            <div class="strength-meter">
+                <div id="strengthBar"></div>
+            </div>
+            <small id="strengthText">Сложность: —</small>
+
+            <hr>
+
+            <div class="binding-form">
+                <h4>Привязать к сервису</h4>
+                <input type="text" id="serviceName" placeholder="Название (напр. VK, Google)">
+                <input type="text" id="accLogin" placeholder="Логин в этом сервисе">
+                <button id="saveAccBtn" class="btn-primary">Сохранить аккаунт</button>
+            </div>
+        </section>
+
+        <section class="card">
+            <h3>Ваше хранилище</h3>
+            <div id="accountList" class="scroll-area"></div>
+            <button id="clearData" class="btn-link danger">Очистить историю </button>
+        </section>
+    </div>
+</div>
+<script src="script.js"></script>
+</body>
+</html>
